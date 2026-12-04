@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aashar Bristi (আশার বৃষ্টি) — Static Mockup</title>
+<meta name="description" content="Static frontend mockup of Aashar Bristi: weather-triggered protection and early warnings for smallholder farmers in Bangladesh. All data is sample data; payments are simulated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Brand palette (app HEX; Pantone equivalents in README) */
+  --green:#2E7D32;      /* Primary dark green · PMS 356 C */
+  --green-light:#81C784;/* Light green · PMS 345 C */
+  --blue:#1E88E5;       /* Secondary blue · PMS 285 C */
+  --cream:#FAF7F0;      /* Background · PMS Warm Gray 1 C */
+  --ink:#2B2B2B;        /* Text · PMS Black 7 C */
+  --red:#D32F2F;        /* Danger / evacuate · PMS 186 C */
+  --amber:#FFA000;      /* Caution / be prepared · PMS 137 C */
+  /* tints derived from the palette */
+  --green-2:#256A29; --green-soft:#DDEFDE; --paper:#FFFFFF; --line:#E4DFD3; --muted:#5E5E5E;
+  --red-soft:#FBE3E3; --amber-soft:#FFF0CC; --blue-soft:#DCEBFB;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter','Noto Sans Bengali',system-ui,sans-serif; --bn:'Noto Sans Bengali','Inter',sans-serif;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.bn{font-family:var(--bn)}
+.demo-banner{background:var(--green);color:#E8F5E9;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.2px}
+.demo-banner b{color:#fff}
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--green);line-height:1.1}
+.brand-name small{display:block;font-family:var(--bn);font-weight:500;font-size:12px;color:var(--muted)}
+.nav-links{display:flex;gap:6px}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;color:var(--muted)}
+.nav-links a.active,.nav-links a:hover{background:var(--green-soft);color:var(--green)}
+.view{display:none}
+.view.active{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--green-2)}
+h1,h2,h3{font-family:var(--serif);color:var(--green);line-height:1.12}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:10px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-2)}
+.btn-ghost{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{filter:brightness(1.08)}
+.btn-sm{padding:8px 14px;font-size:13.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px}
+.tag-green{background:var(--green-light);color:#1B3D1D}
+.tag-red{background:var(--red-soft);color:var(--red)}
+.tag-amber{background:var(--amber-soft);color:#7A4F00}
+.tag-blue{background:var(--blue-soft);color:var(--blue)}
+.src{font-size:11.5px;color:var(--muted)}
+/* landing */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:54px;margin:14px 0 18px}
+.hero h1 .bn{display:block;font-size:30px;font-weight:600;color:var(--green-2);margin-bottom:6px}
+.hero p.lead{font-size:18px;color:#3D3D3D;max-width:560px}
+.hero .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-card{background:var(--green);border-radius:20px;padding:28px;color:#F1F8F1;position:relative;overflow:hidden}
+.hero-card h3{color:#fff;font-size:22px;margin-bottom:14px}
+.offer{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px;margin-top:10px}
+.offer .big{font-family:var(--serif);font-size:30px;color:var(--green);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stat .n{font-family:var(--serif);font-size:34px;color:var(--red);font-weight:700}
+.stat .l{font-size:14px;color:var(--muted)}
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+section.block h2{font-size:36px;margin:10px 0 12px}
+section.block p.sub{color:var(--muted);max-width:680px;font-size:16px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pillar{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
+.pillar .when{font-size:12px;font-weight:700;letter-spacing:1.4px}
+.pillar h3{font-size:22px;margin:8px 0 10px}
+.pillar ul{list-style:none;font-size:14.5px;color:#3D3D3D}
+.pillar li{padding:5px 0 5px 18px;position:relative}
+.pillar li:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--green-2);position:absolute;left:0;top:12px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.flow-step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.flow-step .num{font-family:var(--serif);font-size:26px;color:var(--green-2);font-weight:700}
+.flow-step b{display:block;font-size:15px;margin:4px 0}
+.flow-step span{font-size:13px;color:var(--muted)}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.data-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.data-card h3{font-size:20px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 11px;border-radius:8px;background:var(--cream);border:1px solid var(--line)}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.limits{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:20px 24px;margin-top:28px}
+.limits h3{font-size:19px;margin-bottom:8px}
+.limits ul{padding-left:18px;font-size:14.5px;color:#3D3D3D}
+footer{padding:36px 0 50px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* farmer app */
+.app-layout{display:grid;grid-template-columns:1fr 400px 1fr;gap:36px;padding:40px;align-items:start;max-width:1280px;margin:0 auto}
+.side-note{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;position:sticky;top:96px}
+.side-note h3{font-size:20px;margin:6px 0 10px}
+.side-note p{font-size:14px;color:#3D3D3D;margin-bottom:8px}
+.steps-list{list-style:none;margin-top:10px}
+.steps-list li{font-size:13.5px;padding:7px 10px;border-radius:8px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.steps-list li.on{background:var(--green-light);color:var(--ink);font-weight:600}
+.steps-list li .d{width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:11px;flex:none}
+.demo-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.phone{width:400px;height:800px;background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px -20px rgba(46,125,50,.30)}
+.screen{width:100%;height:100%;background:var(--paper);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.statusbar{display:flex;justify-content:space-between;padding:14px 26px 6px;font-size:12.5px;font-weight:600}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 12px;border-bottom:1px solid var(--line)}
+.appbar .t{font-family:var(--bn);font-weight:700;color:var(--green);font-size:17px}
+.appbar .t small{display:block;font-family:var(--sans);font-weight:500;font-size:11px;color:var(--muted)}
+.scr-body{flex:1;overflow-y:auto;padding:20px}
+.scr-foot{padding:14px 20px 22px;border-top:1px solid var(--line);display:flex;gap:10px}
+.scr-foot .btn{flex:1;justify-content:center;white-space:nowrap;font-size:14px;padding:12px 10px}
+.scr-foot .btn-ghost{flex:0 0 64px}
+.opt.sel .en,.steps-list li.on .d{color:var(--ink)}
+.bl{font-family:var(--bn);font-size:15px;font-weight:600}
+.en{font-size:12px;color:var(--muted)}
+.field{margin-bottom:16px}
+.field label{display:block;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:15px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--green-2)}
+.opt-row{display:flex;gap:10px}
+.opt{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:#fff}
+.opt.sel{border-color:var(--green);background:var(--green-light)}
+.mini-map{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#EEF6EE;position:relative}
+.quote-card{background:var(--green);color:#fff;border-radius:18px;padding:22px;text-align:center}
+.quote-card .pay{font-family:var(--serif);font-size:44px;font-weight:700}
+.quote-card .bn{font-size:17px}
+.info-box{background:var(--cream);border-radius:12px;padding:14px;margin-top:14px;font-size:13.5px}
+.risk-pill{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px}
+.wallet{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.wallet-head{background:#2B2B2B;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.wallet-body{padding:16px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.center{text-align:center}
+.success-ring{width:84px;height:84px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin:20px auto 14px}
+.policy-card{background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;border-radius:18px;padding:18px}
+.policy-card .row{border-color:rgba(255,255,255,.25)}
+.weather-tile{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.alert-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.alert-item.warn{border-left:4px solid var(--amber)}
+.alert-item.danger{border-left:4px solid var(--red)}
+.alert-item.good{border-left:4px solid var(--green-2)}
+.tabbar{display:flex;border-top:1px solid var(--line);padding:8px 6px 18px;background:#fff}
+.tabbar button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:6px}
+.tabbar button.on{color:var(--green);font-weight:700}
+.sms{position:absolute;left:12px;right:12px;top:40px;background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);transform:translateY(-140%);opacity:0;visibility:hidden;transition:transform .35s ease,opacity .35s;z-index:5}
+.sms.show{transform:translateY(0);opacity:1;visibility:visible}
+.sms .from{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}
+.progress{height:6px;background:var(--line);border-radius:99px;margin:0 20px 2px;overflow:hidden}
+.progress div{height:100%;background:var(--green-2);transition:width .3s}
+.sim-label{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.6px;text-transform:uppercase}
+/* dashboard */
+.dash{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 110px)}
+.dash-side{background:var(--green);color:#E8F5E9;padding:24px 16px}
+.dash-side .org{font-size:12px;opacity:.75;margin-bottom:18px;padding:0 8px}
+.dash-side .org b{display:block;color:#fff;font-size:15px;opacity:1}
+.dash-side button{display:block;width:100%;text-align:left;background:none;border:none;color:inherit;padding:10px 12px;border-radius:8px;font-size:14px;margin-bottom:2px}
+.dash-side button.on,.dash-side button:hover{background:rgba(255,255,255,.1);color:#fff}
+.dash-main{padding:28px 34px}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.dash-head h2{font-size:30px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .v{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--green)}
+.kpi .k{font-size:12.5px;color:var(--muted)}
+.kpi.hl .v{color:var(--red)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h3{font-size:19px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.seg{display:inline-flex;background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{border:none;background:none;padding:6px 11px;border-radius:7px;font-size:12.5px;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--green);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #EEE9DE}
+tr.new td{background:#FDF0F0;animation:flash 1.2s}
+@keyframes flash{from{background:#F8CFCF}to{background:#FDF0F0}}
+.zone-detail .row{font-size:13.5px}
+.log{max-height:230px;overflow-y:auto;font-size:13px}
+.log div{padding:8px 0;border-bottom:1px solid #EEE9DE}
+.log time{color:var(--muted);font-size:12px;margin-right:6px}
+.toast{position:fixed;right:24px;bottom:24px;background:var(--green);color:#fff;padding:14px 18px;border-radius:12px;max-width:360px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);transform:translateY(160%);transition:.35s;z-index:50;font-size:14px}
+.toast.show{transform:translateY(0)}
+.dsec{display:none}
+.dsec.on{display:block}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar div{height:100%;background:var(--green-2)}
+@media (max-width:1100px){
+  .hero,.grid-2,.data-grid{grid-template-columns:1fr}
+  .app-layout{grid-template-columns:1fr;justify-items:center}
+  .side-note{position:static;max-width:400px;width:100%}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .pillars,.who{grid-template-columns:1fr}
+  .dash{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .nav{padding:12px 16px;flex-wrap:wrap;gap:8px}
+  .wrap{padding:0 18px}
+  .hero h1{font-size:38px}
+  .stats{grid-template-columns:1fr}
+  .phone{width:100%;max-width:380px;height:760px}
+  .app-layout{padding:20px 12px}
+  .dash-main{padding:20px 16px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><b>Static prototype for Aethermind 2026, Round 1.</b> All data is sample data. Payments, alerts and payouts are simulated. No backend is connected.</div>
+
+<nav class="nav">
+  <a class="brand" href="#/">
+    <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.5C9 7 6 10.3 6 14a6 6 0 0 0 12 0c0-3.7-3-7-6-11.5Z" fill="#81C784"/><path d="M12 20v-6m0 0c0-2 1.5-3.5 3.5-3.5" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    <span class="brand-name">Aashar Bristi<small>আশার বৃষ্টি</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#/" data-nav="home">Overview</a>
+    <a href="#/app" data-nav="app">Farmer app</a>
+    <a href="#/dashboard" data-nav="dashboard">Partner dashboard</a>
+  </div>
+</nav>
+
+<!-- ============ LANDING ============ -->
+<main id="view-home" class="view">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Weather-triggered protection · Bangladesh</span>
+        <h1><span class="bn">আকাশ বিমুখ হলে, আমরা পাশে আছি</span>When the weather fails, we don't.</h1>
+        <p class="lead">Aashar Bristi watches the sky for smallholder farmers. It warns them before floods and drought, and when disaster hits, it pauses their loan instalments and sends relief automatically. No claim forms, no inspectors.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#/app">Try the farmer app →</a>
+          <a class="btn btn-ghost" href="#/dashboard">Open partner dashboard</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="eyebrow" style="color:#C8E6C9">Example offer · Aman rice</span>
+        <h3>Simple enough to explain in one sentence.</h3>
+        <div class="offer">
+          <div class="bn" style="font-weight:600">প্রতি মাসে ১৮০ টাকা দিন, ৬,০০০ টাকা পর্যন্ত পান</div>
+          <div class="big">Pay ৳180/month → get up to ৳6,000</div>
+          <div class="src">Illustrative figures. Final pricing set with a licensed insurer partner.</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <span class="tag" style="background:rgba(255,255,255,.12);color:#fff">Bangla app</span>
+          <span class="tag" style="background:rgba(255,255,255,.12);color:#fff">SMS</span>
+          <span class="tag" style="background:rgba(255,255,255,.12);color:#fff">NGO / MFI field agents</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="block">
+      <span class="eyebrow">The problem</span>
+      <h2>When the water rises, farmers fall into debt.</h2>
+      <p class="sub">One week of floods in July 2026 showed how exposed smallholders are. Most have no insurance, so one bad week means moneylender debt, sold livestock or a skipped season.</p>
+      <div class="stats" style="margin-top:24px">
+        <div class="stat"><div class="n">114,723</div><div class="l">hectares of cropland flooded (6–13 July 2026)</div></div>
+        <div class="stat"><div class="n">526,874</div><div class="l">farmers directly affected</div></div>
+        <div class="stat"><div class="n">43</div><div class="l">districts hit</div></div>
+      </div>
+      <p class="src">Source: Department of Agricultural Extension estimates, reported by bdnews24, 15 July 2026.</p>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow">The approach</span>
+      <h2>One weather layer. Three kinds of protection.</h2>
+      <p class="sub">Aashar Bristi is a technology and distribution layer, not an insurer. One weather monitoring system, built on satellite and ground data, powers everything below.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="when" style="color:var(--amber)">01 · BEFORE</div><h3>Early warning</h3><ul><li>Forecasts flood and drought risk 1–10 days ahead</li><li>Bangla SMS and app alerts to high-risk farmers only</li><li>Practical steps: harvest early, move seed and stock</li></ul></div>
+        <div class="pillar"><div class="when" style="color:var(--red)">02 · DURING</div><h3>Risk trigger</h3><ul><li>Zone-level rainfall and flood thresholds</li><li>Satellite readings checked against local ground data</li><li>Fires automatically when a threshold is crossed</li></ul></div>
+        <div class="pillar"><div class="when" style="color:var(--green-2)">03 · AFTER</div><h3>Financial relief</h3><ul><li>Microfinance repayment holiday first (no new law needed)</li><li>Insured payout to mobile wallet via a licensed partner</li><li>Bangla SMS confirms what happened and why</li></ul></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow">How a farmer uses it</span>
+      <h2>Five steps, in Bangla, on any phone.</h2>
+      <div class="flow">
+        <div class="flow-step"><div class="num">1</div><b>Register</b><span>Self sign-up or through an NGO/MFI field agent</span></div>
+        <div class="flow-step"><div class="num">2</div><b>Crop &amp; field</b><span>Choose Aman rice and pin the field location</span></div>
+        <div class="flow-step"><div class="num">3</div><b>See the offer</b><span>Price set by local flood and drought history</span></div>
+        <div class="flow-step"><div class="num">4</div><b>Pay</b><span>Mobile wallet, or bundled into an MFI loan</span></div>
+        <div class="flow-step"><div class="num">5</div><b>Stay protected</b><span>Alerts before, automatic relief after</span></div>
+      </div>
+      <div style="margin-top:22px"><a class="btn btn-primary" href="#/app">Walk through the app →</a></div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow">Weather monitoring</span>
+      <h2>Satellites first. Ground truth for microclimates.</h2>
+      <p class="sub">Satellite grids of 5–10 km can't tell one village from the next. Ground partners correct them, and a combined data score shows where the sources agree. This is our answer to basis risk.</p>
+      <div class="data-grid">
+        <div class="data-card"><h3>Satellite and reanalysis data</h3><div class="chips"><span class="chip">CHIRPS rainfall history</span><span class="chip">NASA GPM IMERG</span><span class="chip">JAXA GSMaP</span><span class="chip">Sentinel-1 flood extent</span><span class="chip">Sentinel-2 crop health</span><span class="chip">ERA5 soil moisture</span><span class="chip">GloFAS river forecasts</span></div><p class="src" style="margin-top:10px">Planned sources. Accessed via Google Earth Engine, Copernicus and NASA Earthdata.</p></div>
+        <div class="data-card"><h3>Ground partners</h3><div class="chips"><span class="chip">BMD weather stations</span><span class="chip">BWDB river gauges</span><span class="chip">DAE upazila officers</span><span class="chip">NGO field reports</span><span class="chip">Relief agency damage records</span></div><p class="src" style="margin-top:10px">Partnerships to be established. Named here as intended data sources.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow">Business model</span>
+      <h2>Reach farmers through institutions they already trust.</h2>
+      <div class="who">
+        <div class="pillar"><h3>NGOs &amp; MFIs</h3><ul><li>Trigger monitoring and repayment-holiday automation</li><li>Borrower risk scores</li><li>Fee per active borrower per month</li></ul></div>
+        <div class="pillar"><h3>Licensed insurers</h3><ul><li>Pricing, trigger engine and payout platform</li><li>Enrolment through our agent network</li><li>Fee per policy</li></ul></div>
+        <div class="pillar"><h3>Farmers &amp; donors</h3><ul><li>Small monthly premium, alone or bundled in a loan</li><li>Donors subsidise the poorest and women farmers</li><li>SDG Target 1.5 impact reporting</li></ul></div>
+      </div>
+      <div class="limits">
+        <h3>Honest limits</h3>
+        <ul>
+          <li><b>Legal status:</b> parametric insurance is not yet recognised in Bangladesh, so we start with repayment holidays and add payouts through a licensed insurer.</li>
+          <li><b>Basis risk:</b> small trigger zones, satellite plus ground data, and field review when sources disagree.</li>
+          <li><b>Access:</b> SMS for feature phones and enrolment through field agents.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <footer><div class="wrap"><span>Aashar Bristi (আশার বৃষ্টি) · Aethermind 2026 · Category 2.1 Agritech · SDG Target 1.5</span><span>Static prototype. Sample data. Payments simulated. Designed to work with a licensed insurer or NGO partner.</span></div></footer>
+</main>
+
+<!-- ============ FARMER APP ============ -->
+<main id="view-app" class="view">
+  <div class="app-layout">
+    <aside class="side-note">
+      <span class="eyebrow">Farmer app · prototype</span>
+      <h3>Rahima's journey</h3>
+      <p>Bangla first, English underneath for judges. Tap through the screens on the phone, or jump to a step below.</p>
+      <ul class="steps-list" id="stepList"></ul>
+    </aside>
+
+    <div class="phone"><div class="screen">
+      <div class="statusbar"><span>9:41</span><span>●●● 4G ▮</span></div>
+      <div class="sms" id="sms"><div class="from"><span>AasharBristi · SMS</span><span>now</span></div><div id="smsBody" style="margin-top:6px"></div></div>
+      <div class="appbar"><div class="t" id="appTitle">আশার বৃষ্টি<small>Aashar Bristi</small></div><span class="tag tag-green" id="appTag">Demo</span></div>
+      <div class="progress" id="progWrap"><div id="prog"></div></div>
+      <div class="scr-body" id="scr"></div>
+      <div class="scr-foot" id="foot"></div>
+      <div class="tabbar" id="tabbar" style="display:none">
+        <button data-tab="home" class="on">🏠<span>হোম · Home</span></button>
+        <button data-tab="alerts">🔔<span>সতর্কতা · Alerts</span></button>
+        <button data-tab="payouts">💳<span>টাকা · Payouts</span></button>
+        <button data-tab="help">❓<span>সাহায্য · Help</span></button>
+      </div>
+    </div></div>
+
+    <aside class="side-note">
+      <span class="eyebrow">Demo controls</span>
+      <h3>Simulate what happens next</h3>
+      <p>These buttons play out the "before" and "after" of a disaster using hardcoded sample messages.</p>
+      <div class="demo-actions">
+        <button class="btn btn-ghost btn-sm" id="btnAlert">⚠ Send early-warning alert</button>
+        <button class="btn btn-red btn-sm" id="btnPayout">🌊 Simulate flood trigger</button>
+        <button class="btn btn-ghost btn-sm" id="btnReset">↺ Restart journey</button>
+      </div>
+      <div class="info-box" style="margin-top:16px"><b>Not live:</b> no data leaves this page. The mobile-wallet screen is a simulation, not a real payment.</div>
+    </aside>
+  </div>
+</main>
+
+<!-- ============ DASHBOARD ============ -->
+<main id="view-dashboard" class="view">
+  <div class="dash">
+    <aside class="dash-side">
+      <div class="org">Partner workspace<b>Sample MFI · Kurigram branch</b></div>
+      <button data-d="overview" class="on">Overview</button>
+      <button data-d="map">Risk map</button>
+      <button data-d="policies">Policies</button>
+      <button data-d="payouts">Payouts &amp; loan pauses</button>
+    </aside>
+    <div class="dash-main">
+      <div class="dash-head">
+        <div><span class="eyebrow">Pilot · Kurigram district · Aman season</span><h2 id="dTitle">Overview</h2></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span class="tag tag-amber">Sample data</span>
+          <button class="btn btn-red btn-sm" id="simFlood">🌊 Simulate flood</button>
+          <button class="btn btn-ghost btn-sm" id="simReset">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <section class="dsec on" data-s="overview">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Forecast risk by upazila</h3><span class="src">Next 72 hours · combined data</span></div>
+            <div id="mapSmall"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Event log</h3><span class="src">Trigger engine and alert service</span></div>
+            <div class="log" id="log"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dsec" data-s="map">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Risk map</h3>
+              <div class="seg" id="srcSeg"><button data-src="sat">Satellite</button><button data-src="ground">Ground</button><button data-src="combined" class="on">Combined</button></div>
+            </div>
+            <div id="mapBig"></div>
+          </div>
+          <div class="panel zone-detail" id="zoneDetail"></div>
+        </div>
+      </section>
+
+      <section class="dsec" data-s="policies">
+        <div class="panel">
+          <div class="panel-head"><h3>Active policies</h3><span class="src">Showing 10 of <span id="polCount"></span> (sample)</span></div>
+          <table><thead><tr><th>Farmer</th><th>Upazila</th><th>Crop</th><th>Premium / month</th><th>Max. payout</th><th>Enrolled via</th><th>Status</th></tr></thead><tbody id="polBody"></tbody></table>
+        </div>
+      </section>
+
+      <section class="dsec" data-s="payouts">
+        <div class="panel">
+          <div class="panel-head"><h3>Payouts and repayment holidays</h3><span class="src">Simulated transactions</span></div>
+          <table><thead><tr><th>Time</th><th>Farmer</th><th>Upazila</th><th>Trigger</th><th>Action</th><th>Amount</th><th>Status</th></tr></thead><tbody id="payBody"></tbody></table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Routing ---------- */
+function route(){
+  const h = location.hash.replace('#/','') || 'home';
+  const v = ['home','app','dashboard'].includes(h) ? h : 'home';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active', e.id==='view-'+v));
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active', a.dataset.nav===v));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
+const bnDigits = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const fmt = n => n.toLocaleString('en-IN');
+function toast(msg){ const t=document.getElementById('toast'); t.innerHTML=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),4200); }
+
+/* ---------- Sample data (hardcoded, illustrative) ---------- */
+const ZONES = [
+  {id:'bhu', en:'Bhurungamari', bn:'ভুরুঙ্গামারী', x:40,  y:20,  risk:18, sat:22, ground:15, farmers:96,  level:'low'},
+  {id:'nag', en:'Nageshwari',   bn:'নাগেশ্বরী',   x:170, y:20,  risk:24, sat:30, ground:20, farmers:142, level:'low'},
+  {id:'phu', en:'Phulbari',     bn:'ফুলবাড়ী',     x:40,  y:110, risk:21, sat:19, ground:24, farmers:88,  level:'low'},
+  {id:'sad', en:'Kurigram Sadar',bn:'কুড়িগ্রাম সদর',x:170,y:110, risk:46, sat:52, ground:41, farmers:188, level:'med'},
+  {id:'raj', en:'Rajarhat',     bn:'রাজারহাট',     x:40,  y:200, risk:38, sat:35, ground:40, farmers:110, level:'med'},
+  {id:'uli', en:'Ulipur',       bn:'উলিপুর',       x:170, y:200, risk:71, sat:76, ground:68, farmers:214, level:'high'},
+  {id:'chi', en:'Chilmari',     bn:'চিলমারী',     x:170, y:290, risk:82, sat:79, ground:85, farmers:176, level:'high'},
+  {id:'rou', en:'Roumari',      bn:'রৌমারী',      x:330, y:250, risk:77, sat:84, ground:61, farmers:138, level:'high'},
+  {id:'rjb', en:'Char Rajibpur',bn:'চর রাজিবপুর', x:330, y:340, risk:69, sat:72, ground:66, farmers:88,  level:'high'}
+];
+const PRICE = {low:{p:120,c:6000}, med:{p:150,c:6000}, high:{p:180,c:6000}}; // monthly premium, max payout
+const POLICIES = [
+  ['Rahima Begum','chi','Field agent','f'],['Abdul Karim','uli','App','m'],['Shefali Rani','rou','Field agent','f'],
+  ['Mofizul Islam','sad','App','m'],['Nurjahan Khatun','chi','Field agent','f'],['Jamal Uddin','rjb','MFI loan bundle','m'],
+  ['Rokeya Akter','uli','MFI loan bundle','f'],['Habibur Rahman','nag','App','m'],['Sufia Khatun','raj','Field agent','f'],['Anwar Hossain','phu','App','m']
+];
+const zoneById = id => ZONES.find(z=>z.id===id);
+
+/* ---------- Farmer app ---------- */
+const STEPS = [
+  {key:'welcome', en:'Welcome'},{key:'register', en:'Register'},{key:'field', en:'Crop & field'},
+  {key:'quote', en:'Your offer'},{key:'pay', en:'Payment (simulated)'},{key:'done', en:'Payment success'},{key:'home', en:'Policy home'}
+];
+const st = {step:0, name:'রহিমা বেগম', phone:'01712-345678', via:'agent', zone:'chi', pin:{x:120,y:86}, paid:false, paying:false, tab:'home', alerts:[], payouts:[]};
+
+function renderSteps(){
+  document.getElementById('stepList').innerHTML = STEPS.map((s,i)=>`<li class="${i===st.step?'on':''}" onclick="goStep(${i})"><span class="d">${i+1}</span>${s.en}</li>`).join('');
+}
+function goStep(i){ st.step=i; if(i>=6){st.paid=true;} renderApp(); }
+
+function riskPill(level){
+  const m={low:['tag-green','কম ঝুঁকি','Low risk'],med:['tag-amber','মাঝারি ঝুঁকি','Medium risk'],high:['tag-red','বেশি ঝুঁকি','High risk']}[level];
+  return `<span class="risk-pill ${m[0]}"><span class="bn">${m[1]}</span> · ${m[2]}</span>`;
+}
+
+function miniMap(){
+  const z = zoneById(st.zone);
+  return `<div class="mini-map" id="miniMap">
+    <svg viewBox="0 0 320 170" width="100%" style="display:block;cursor:crosshair" onclick="dropPin(event)">
+      <rect width="320" height="170" fill="#EEF6EE"/>
+      <path d="M210 0 C 230 40, 200 80, 240 120 S 260 170, 250 170 L 300 170 C 300 120, 280 80, 270 40 S 255 0, 260 0 Z" fill="#BBDEFB"/>
+      <g stroke="#DCE6DA" stroke-width="1">${Array.from({length:8},(_,i)=>`<line x1="${i*40}" y1="0" x2="${i*40}" y2="170"/>`).join('')}${Array.from({length:5},(_,i)=>`<line x1="0" y1="${i*40}" x2="320" y2="${i*40}"/>`).join('')}</g>
+      <rect x="40" y="50" width="70" height="44" rx="4" fill="#C8E6C9"/><rect x="118" y="62" width="80" height="50" rx="4" fill="#A5D6A7"/><rect x="60" y="104" width="54" height="40" rx="4" fill="#C8E6C9"/>
+      <text x="252" y="20" font-size="10" fill="#1E88E5" font-family="Inter">River</text>
+      <g transform="translate(${st.pin.x},${st.pin.y})"><circle r="14" fill="#D32F2F" opacity=".15"/><path d="M0 -16 C -7 -16 -10 -10 -10 -7 C -10 0 0 6 0 6 C 0 6 10 0 10 -7 C 10 -10 7 -16 0 -16Z" fill="#D32F2F"/><circle cy="-8" r="3.2" fill="#fff"/></g>
+    </svg>
+    <div style="position:absolute;left:10px;bottom:8px;font-size:11px;background:rgba(255,255,255,.85);padding:2px 7px;border-radius:6px">${z.bn} · ${z.en} — tap to move pin</div>
+  </div>`;
+}
+function dropPin(e){
+  const svg=e.currentTarget, r=svg.getBoundingClientRect();
+  st.pin={x:Math.round((e.clientX-r.left)/r.width*320), y:Math.round((e.clientY-r.top)/r.height*170)};
+  document.getElementById('miniMap').outerHTML = miniMap();
+}
+
+function screen(){
+  const z = zoneById(st.zone), pr = PRICE[z.level];
+  switch(STEPS[st.step].key){
+    case 'welcome': return {
+      body:`<div class="center" style="padding-top:26px">
+        <svg width="96" height="96" viewBox="0 0 24 24" fill="none"><path d="M12 2.5C9 7 6 10.3 6 14a6 6 0 0 0 12 0c0-3.7-3-7-6-11.5Z" fill="#C8E6C9" stroke="#256A29" stroke-width=".8"/><path d="M12 20v-6m0 0c0-2 1.5-3.5 3.5-3.5" stroke="#2E7D32" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h2 class="bn" style="font-family:var(--bn);font-size:28px;margin:14px 0 4px">স্বাগতম</h2><div class="en">Welcome</div>
+        <p class="bl" style="margin-top:20px;font-weight:500">বন্যা ও খরার ঝুঁকি থেকে আপনার ফসল ও ঋণ সুরক্ষিত রাখুন।</p>
+        <p class="en">Protect your crop and your loan from floods and drought.</p>
+        <div class="info-box" style="text-align:left;margin-top:22px">
+          <div class="bl" style="font-size:14px">✔ আগাম সতর্কবার্তা <span class="en">· Early warnings</span></div>
+          <div class="bl" style="font-size:14px;margin-top:6px">✔ ক্লেইম ফর্ম ছাড়াই সহায়তা <span class="en">· Relief without claim forms</span></div>
+          <div class="bl" style="font-size:14px;margin-top:6px">✔ বাংলায় সহজ ভাষায় <span class="en">· Simple Bangla</span></div>
+        </div></div>`,
+      foot:`<button class="btn btn-primary" onclick="goStep(1)"><span class="bn">শুরু করুন</span>&nbsp;· Start</button>`};
+    case 'register': return {
+      body:`<div class="bl" style="font-size:19px">নিবন্ধন</div><div class="en" style="margin-bottom:18px">Registration</div>
+        <div class="field"><label><span class="bl">নাম</span> <span class="en">· Name</span></label><input class="bn" value="${st.name}" oninput="st.name=this.value"></div>
+        <div class="field"><label><span class="bl">মোবাইল নম্বর</span> <span class="en">· Mobile number</span></label><input value="${st.phone}" oninput="st.phone=this.value"></div>
+        <div class="field"><label><span class="bl">কীভাবে নিবন্ধন করছেন?</span> <span class="en">· How are you enrolling?</span></label>
+          <div class="opt-row">
+            <div class="opt ${st.via==='self'?'sel':''}" onclick="st.via='self';renderApp()"><div class="bl" style="font-size:14px">নিজে</div><div class="en">Myself</div></div>
+            <div class="opt ${st.via==='agent'?'sel':''}" onclick="st.via='agent';renderApp()"><div class="bl" style="font-size:14px">মাঠকর্মীর মাধ্যমে</div><div class="en">Via field agent</div></div>
+          </div></div>
+        <div class="info-box"><span class="bl" style="font-size:13px">পরিবারের সদস্যের ফোন বা ওয়ালেট দিয়েও নিবন্ধন করা যায়।</span><div class="en">A family member's phone or wallet can also be used.</div></div>`,
+      foot:`<button class="btn btn-ghost" onclick="goStep(0)">←</button><button class="btn btn-primary" onclick="goStep(2)"><span class="bn">পরবর্তী</span>&nbsp;· Next</button>`};
+    case 'field': return {
+      body:`<div class="bl" style="font-size:19px">ফসল ও জমি</div><div class="en" style="margin-bottom:16px">Crop &amp; field</div>
+        <div class="field"><label><span class="bl">ফসল</span> <span class="en">· Crop</span></label>
+          <div class="opt-row"><div class="opt sel"><div class="bl" style="font-size:14px">আমন ধান</div><div class="en">Aman rice</div></div><div class="opt" style="opacity:.45"><div class="bl" style="font-size:14px">বোরো ধান</div><div class="en">Boro (coming soon)</div></div></div></div>
+        <div class="field"><label><span class="bl">জেলা</span> <span class="en">· District</span></label><select disabled><option>কুড়িগ্রাম · Kurigram (pilot)</option></select></div>
+        <div class="field"><label><span class="bl">উপজেলা</span> <span class="en">· Upazila</span></label>
+          <select onchange="st.zone=this.value;renderApp()">${ZONES.map(o=>`<option value="${o.id}" ${o.id===st.zone?'selected':''}>${o.bn} · ${o.en}</option>`).join('')}</select></div>
+        <div class="field"><label><span class="bl">জমির অবস্থান</span> <span class="en">· Field location</span></label>${miniMap()}</div>
+        <div>${riskPill(z.level)}</div>`,
+      foot:`<button class="btn btn-ghost" onclick="goStep(1)">←</button><button class="btn btn-primary" onclick="goStep(3)"><span class="bn">প্রস্তাব দেখুন</span>&nbsp;· See offer</button>`};
+    case 'quote': return {
+      body:`<div class="bl" style="font-size:19px">আপনার প্রস্তাব</div><div class="en" style="margin-bottom:16px">Your offer · ${z.en}, Aman season</div>
+        <div class="quote-card">
+          <div class="bn">প্রতি মাসে ${bnDigits(pr.p)} টাকা দিন, ${bnDigits('6,000')} টাকা পর্যন্ত পান</div>
+          <div class="pay">৳${pr.p}<span style="font-size:18px;font-weight:600">/মাস</span></div>
+          <div style="opacity:.85;font-size:13px">Pay ৳${pr.p} per month → get up to ৳${fmt(pr.c)}</div>
+        </div>
+        <div style="margin-top:12px">${riskPill(z.level)} <span class="en">Price depends on your area's flood and drought history.</span></div>
+        <div class="info-box"><div class="bl" style="font-size:14px">কখন সহায়তা পাবেন?</div><div class="en" style="margin-bottom:8px">When do you get help?</div>
+          <div class="bl" style="font-size:13.5px;font-weight:500">🌧 টানা ৩ দিনে ২০০ মিমি-এর বেশি বৃষ্টি হলে</div><div class="en">More than 200 mm of rain within 3 days</div>
+          <div class="bl" style="font-size:13.5px;font-weight:500;margin-top:8px">🌊 আপনার এলাকায় ৫ দিনের বেশি বন্যার পানি থাকলে</div><div class="en">Flood water in your zone for more than 5 days</div>
+        </div>
+        <div class="info-box" style="background:var(--green-soft)"><div class="bl" style="font-size:13.5px">আপনাকে কিছু জমা দিতে হবে না। আবহাওয়ার তথ্য দেখেই সহায়তা পাঠানো হবে।</div><div class="en">No claim needed: weather data decides automatically.</div></div>
+        <p class="src" style="margin-top:10px">Illustrative thresholds and prices for the prototype.</p>`,
+      foot:`<button class="btn btn-ghost" onclick="goStep(2)">←</button><button class="btn btn-primary" onclick="goStep(4)"><span class="bn">পরিশোধ করুন</span>&nbsp;· Pay</button>`};
+    case 'pay': return {
+      body:`<div class="sim-label">⚠ Simulated payment · not a real transaction</div>
+        <div class="wallet" style="margin-top:10px">
+          <div class="wallet-head"><b>Mobile wallet</b><span style="font-size:12px;opacity:.85">bKash · sandbox mock</span></div>
+          <div class="wallet-body">
+            <div class="row"><span><span class="bn">প্রাপক</span> · To</span><b>Aashar Bristi (demo)</b></div>
+            <div class="row"><span><span class="bn">পলিসি</span> · Policy</span><b>Aman rice · ${z.en}</b></div>
+            <div class="row"><span><span class="bn">ওয়ালেট</span> · Wallet</span><b>${st.phone}</b></div>
+            <div class="row" style="border:none"><span><span class="bn">এই মাসের কিস্তি</span> · This month</span><b style="font-size:20px;color:var(--green)">৳${pr.p}</b></div>
+          </div>
+        </div>
+        <div class="info-box"><span class="bl" style="font-size:13.5px">অথবা আপনার এনজিও ঋণের সাথে যুক্ত করুন</span><div class="en">Or add the monthly premium to your NGO/MFI loan instead</div></div>
+        <div id="payState" class="center" style="margin-top:18px;min-height:30px"></div>`,
+      foot:`<button class="btn btn-ghost" onclick="goStep(3)">←</button><button class="btn btn-primary" id="payBtn" onclick="doPay()"><span class="bn">নিশ্চিত করুন</span>&nbsp;· Confirm (demo)</button>`};
+    case 'done': return {
+      body:`<div class="center"><div class="success-ring"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="bl" style="font-size:22px">পেমেন্ট সফল</div><div class="en">Payment successful (simulated)</div>
+        <div class="info-box" style="text-align:left;margin-top:20px">
+          <div class="row"><span>Transaction ID</span><b>DEMO-${String(Date.now()).slice(-6)}</b></div>
+          <div class="row"><span>Paid (month 1)</span><b>৳${pr.p}</b></div>
+          <div class="row" style="border:none"><span>Next payment</span><b>In 30 days</b></div>
+        </div>
+        <p class="bl" style="font-size:14px;font-weight:500;margin-top:14px">আপনার ফসল এখন সুরক্ষিত। আমরা প্রতিদিন আবহাওয়া দেখছি।</p><p class="en">Your crop is protected. We watch the weather every day.</p></div>`,
+      foot:`<button class="btn btn-primary" onclick="goStep(6)"><span class="bn">আমার পলিসি</span>&nbsp;· My policy</button>`};
+    case 'home': return homeTab(z, pr);
+  }
+}
+
+function homeTab(z, pr){
+  const t = st.tab;
+  let body='';
+  if(t==='home'){
+    const status = st.payouts.length ? ['tag-red','সহায়তা পাঠানো হয়েছে','Relief sent'] : ['tag-green','সক্রিয়','Active'];
+    body = `<div class="bl" style="font-size:15px;font-weight:500">স্বাগতম, ${st.name}</div>
+      <div class="policy-card" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="bn" style="font-weight:600">আমন ধান পলিসি</div><div style="font-size:12px;opacity:.8">Aman rice policy · ${z.en}</div></div><span class="tag ${status[0]}">${status[2]}</span></div>
+        <div class="row" style="margin-top:10px"><span>Cover</span><b>up to ৳${fmt(pr.c)}</b></div>
+        <div class="row"><span>Monthly premium</span><b>৳${pr.p} · next due in 30 days</b></div>
+        <div class="row" style="border:none"><span>MFI loan</span><b>${st.payouts.length?'Instalments paused 6 wks':'Normal'}</b></div>
+      </div>
+      <div class="weather-tile"><div style="font-size:34px">${st.alerts.length?'⛈':'🌦'}</div><div><div class="bl" style="font-size:14px">${st.alerts.length?'আগামী ২ দিন ভারী বৃষ্টির সম্ভাবনা':'আজ হালকা বৃষ্টি'}</div><div class="en">${st.alerts.length?'Heavy rain likely in the next 2 days · '+zoneById(st.zone).risk+'% flood risk':'Light rain today · 28°C · flood risk low'}</div></div></div>
+      <div class="info-box"><div class="bl" style="font-size:13.5px">আপনার এলাকার তথ্য: স্যাটেলাইট + স্থানীয় আবহাওয়া স্টেশন</div><div class="en">Your zone uses satellite + local station data.</div></div>`;
+  } else if(t==='alerts'){
+    const items = st.alerts.length ? st.alerts : [];
+    body = `<div class="bl" style="font-size:19px">সতর্কবার্তা</div><div class="en" style="margin-bottom:14px">Alerts</div>` +
+      (items.length ? items.map(a=>`<div class="alert-item ${a.cls}"><div class="bl" style="font-size:14px">${a.bn}</div><div class="en">${a.en}</div><div class="src" style="margin-top:6px">${a.time}</div></div>`).join('')
+      : `<div class="alert-item good"><div class="bl" style="font-size:14px">এখন কোনো ঝুঁকি নেই</div><div class="en">No risk right now. Use "Send early-warning alert" in the demo controls.</div></div>`);
+  } else if(t==='payouts'){
+    body = `<div class="bl" style="font-size:19px">সহায়তার ইতিহাস</div><div class="en" style="margin-bottom:14px">Relief history</div>` +
+      (st.payouts.length ? st.payouts.map(p=>`<div class="alert-item danger"><div style="display:flex;justify-content:space-between"><b class="bn">${p.bn}</b><b>${p.amt}</b></div><div class="en">${p.en}</div><div class="src" style="margin-top:6px">${p.time} · Simulated</div></div>`).join('')
+      : `<div class="alert-item"><div class="bl" style="font-size:14px">এখনো কোনো সহায়তা পাঠানো হয়নি</div><div class="en">No relief yet. Use "Simulate flood trigger" in the demo controls.</div></div>`);
+  } else {
+    body = `<div class="bl" style="font-size:19px">সাহায্য</div><div class="en" style="margin-bottom:14px">Help</div>
+      <div class="alert-item"><div class="bl" style="font-size:14px">বৃষ্টি হলো কিন্তু টাকা পেলাম না কেন?</div><div class="en">It rained but I got nothing — why?</div><p class="en" style="margin-top:6px;color:var(--ink)">Relief starts only when your zone crosses the threshold shown in your offer. If you believe the reading is wrong, your field agent can request a review.</p></div>
+      <div class="alert-item"><div class="bl" style="font-size:14px">মাঠকর্মীর সাথে কথা বলুন</div><div class="en">Talk to your field agent · Demo number 0000-000000</div></div>`;
+  }
+  return {body, foot:''};
+}
+
+function doPay(){
+  if(st.paying) return; st.paying=true;
+  const ps=document.getElementById('payState'); ps.innerHTML='<span class="en">Processing (simulated)…</span>';
+  document.getElementById('payBtn').disabled=true;
+  setTimeout(()=>{ st.paying=false; st.paid=true; goStep(5); },1100);
+}
+
+function showSms(html){
+  const s=document.getElementById('sms'); document.getElementById('smsBody').innerHTML=html; s.classList.add('show');
+  clearTimeout(showSms._t); showSms._t=setTimeout(()=>s.classList.remove('show'),5200);
+}
+function nowStr(){ return new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) }
+
+function renderApp(){
+  const s = screen();
+  document.getElementById('scr').innerHTML = s.body;
+  const foot = document.getElementById('foot'); foot.innerHTML = s.foot; foot.style.display = s.foot ? 'flex':'none';
+  const home = STEPS[st.step].key==='home';
+  document.getElementById('tabbar').style.display = home ? 'flex':'none';
+  document.getElementById('progWrap').style.display = home ? 'none':'block';
+  document.getElementById('prog').style.width = ((st.step+1)/STEPS.length*100)+'%';
+  document.getElementById('appTag').textContent = home ? (st.payouts.length?'Relief sent':'Protected') : 'Step '+(st.step+1)+'/'+STEPS.length;
+  document.getElementById('appTag').className = 'tag ' + (home ? (st.payouts.length?'tag-red':'tag-green') : 'tag-blue');
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on', b.dataset.tab===st.tab));
+  renderSteps();
+}
+document.querySelectorAll('#tabbar button').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;renderApp();});
+
+document.getElementById('btnAlert').onclick=()=>{
+  if(!st.paid){ st.step=6; st.paid=true; }
+  st.alerts.unshift({cls:'warn', bn:'২ দিনের মধ্যে ভারী বৃষ্টির সম্ভাবনা। পাকা ধান আগে কেটে ফেলুন, বীজ ও গবাদিপশু উঁচু জায়গায় রাখুন।', en:'Heavy rain likely within 2 days. Harvest ripe paddy early; move seed and livestock to higher ground.', time:'Today '+nowStr()});
+  st.tab='alerts'; renderApp();
+  showSms(`<div class="bn" style="font-weight:600">আশার বৃষ্টি: ২ দিনের মধ্যে ভারী বৃষ্টির সম্ভাবনা। পাকা ধান আগে কেটে ফেলুন।</div><div class="en">Heavy rain likely in 2 days. Harvest ripe paddy early.</div>`);
+};
+document.getElementById('btnPayout').onclick=()=>{
+  if(!st.paid){ st.step=6; st.paid=true; }
+  if(!st.payouts.length){
+    st.alerts.unshift({cls:'danger', bn:'আপনার এলাকায় বন্যার সীমা অতিক্রম হয়েছে। সহায়তা স্বয়ংক্রিয়ভাবে পাঠানো হয়েছে।', en:'Flood threshold crossed in your zone. Relief sent automatically.', time:'Today '+nowStr()});
+    st.payouts.unshift({bn:'বন্যা সহায়তা', en:'Flood payout to wallet + MFI instalments paused for 6 weeks', amt:'৳1,500', time:'Today '+nowStr()});
+  }
+  st.tab='payouts'; renderApp();
+  showSms(`<div class="bn" style="font-weight:600">আশার বৃষ্টি: বন্যার কারণে আপনার ওয়ালেটে ১,৫০০ টাকা পাঠানো হয়েছে। আগামী ৬ সপ্তাহ ঋণের কিস্তি স্থগিত।</div><div class="en">Flood relief: ৳1,500 sent to your wallet. Loan instalments paused for 6 weeks. (Simulated)</div>`);
+};
+document.getElementById('btnReset').onclick=()=>{ Object.assign(st,{step:0,paid:false,tab:'home',alerts:[],payouts:[],zone:'chi'}); renderApp(); };
+
+/* ---------- Dashboard ---------- */
+const ds = {src:'combined', flooded:false, selected:'chi', payouts:[], log:[
+  {t:'06:00', m:'Daily satellite pull complete · IMERG, CHIRPS, Sentinel-1 (sample)'},
+  {t:'06:05', m:'Ground data merged · 4 BMD stations, 3 BWDB gauges (sample)'},
+  {t:'06:10', m:'Forecast updated · 4 upazilas above 65% flood risk'}
+]};
+const BASE_POL = 1240;
+const DASH_PREMIUM = 180; // monthly premium shown on the dashboard
+
+function riskColor(v, flooded){
+  if(flooded) return '#D32F2F';
+  if(v>=65) return '#FFA000'; if(v>=40) return '#FFE08A'; return '#81C784';
+}
+function zoneVal(z){ return ds.src==='sat'?z.sat:ds.src==='ground'?z.ground:z.risk; }
+function isTriggered(z){ return ds.flooded && z.level==='high'; }
+
+function mapSvg(big){
+  const W=470, H=452;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">
+    <rect width="${W}" height="${H}" rx="12" fill="#F3F0E8"/>
+    <path d="M300 0 C 320 80, 280 150, 310 230 S 300 360, 315 ${H} L 325 ${H} C 312 360, 322 300, 322 230 S 332 80, 312 0Z" fill="#BBDEFB"/>
+    <text x="304" y="16" font-size="10.5" fill="#1E88E5" font-family="Inter">Brahmaputra</text>
+    ${ZONES.map(z=>{ const v=zoneVal(z), tr=isTriggered(z), sel=big&&z.id===ds.selected;
+      return `<g style="cursor:pointer" onclick="selectZone('${z.id}')">
+        <rect x="${z.x}" y="${z.y+24}" width="120" height="76" rx="10" fill="${riskColor(v,tr)}" stroke="${sel?'#2E7D32':'#fff'}" stroke-width="${sel?3:2}"/>
+        <text x="${z.x+10}" y="${z.y+46}" font-size="12.5" font-weight="600" fill="${tr?'#fff':'#2B2B2B'}" font-family="Inter">${z.en}</text>
+        <text x="${z.x+10}" y="${z.y+62}" font-size="11" fill="${tr?'#fff':'#3D3D3D'}" font-family="Noto Sans Bengali">${z.bn}</text>
+        <text x="${z.x+10}" y="${z.y+88}" font-size="15" font-weight="700" fill="${tr?'#fff':'#2B2B2B'}" font-family="Inter">${tr?'TRIGGERED':v+'%'}</text>
+      </g>`;}).join('')}
+  </svg>
+  <div class="legend"><span><i style="background:#81C784"></i>Safe (&lt;40%)</span><span><i style="background:#FFE08A"></i>Medium</span><span><i style="background:#FFA000"></i>High: be prepared (≥65%)</span><span><i style="background:#D32F2F"></i>Trigger fired / danger</span><span>· ${ds.src==='sat'?'Satellite only':ds.src==='ground'?'Ground data only':'Combined data score'}</span></div>`;
+}
+function selectZone(id){ ds.selected=id; renderDash(); if(!document.querySelector('[data-s="map"]').classList.contains('on')) showDsec('map'); }
+
+function zoneDetail(){
+  const z=zoneById(ds.selected), agree=100-Math.abs(z.sat-z.ground)*2, pr=PRICE[z.level];
+  return `<div class="panel-head"><div><h3>${z.en}</h3><div class="bn src">${z.bn} উপজেলা</div></div>${isTriggered(z)?'<span class="tag tag-red">Trigger fired</span>':'<span class="tag tag-green">Monitoring</span>'}</div>
+    <div class="row"><span>Flood risk, next 72 h (combined)</span><b>${z.risk}%</b></div>
+    <div class="row"><span>Satellite estimate</span><b>${z.sat}%</b></div>
+    <div class="row"><span>Ground data estimate</span><b>${z.ground}%</b></div>
+    <div style="margin:12px 0 4px;font-size:13px">Source agreement (basis-risk check)</div>
+    <div class="bar"><div style="width:${agree}%;background:${agree<75?'#FFA000':'#256A29'}"></div></div>
+    <div class="src" style="margin-top:4px">${agree}% agreement ${agree<75?'· sources disagree, flagged for field review before payout':'· sources agree'}</div>
+    <div class="row" style="margin-top:12px"><span>Insured farmers</span><b>${z.farmers}</b></div>
+    <div class="row"><span>Premium (monthly, illustrative)</span><b>৳${DASH_PREMIUM}/month</b></div>
+    <div class="row" style="border:none"><span>Trigger thresholds</span><b>200 mm / 3 days · flood &gt; 5 days</b></div>`;
+}
+
+function kpis(){
+  const trig = ZONES.filter(isTriggered), trigFarmers = trig.reduce((a,z)=>a+z.farmers,0);
+  const arr=[
+    ['Farmers covered', fmt(BASE_POL)],
+    ['Women farmers', '41%'],
+    ['Zones at high risk', ZONES.filter(z=>z.level==='high').length+' / 9'],
+    ['Alerts sent (72 h)', ds.flooded?fmt(616+trigFarmers):'616'],
+    ['Farmers triggered', ds.flooded?fmt(trigFarmers):'0', ds.flooded],
+    ['Avg. trigger → payout', ds.flooded?'< 72 h':'—']
+  ];
+  return arr.map(k=>`<div class="kpi ${k[2]?'hl':''}"><div class="v">${k[1]}</div><div class="k">${k[0]}</div></div>`).join('');
+}
+
+function renderDash(){
+  document.getElementById('kpis').innerHTML = kpis();
+  document.getElementById('mapSmall').innerHTML = mapSvg(false);
+  document.getElementById('mapBig').innerHTML = mapSvg(true);
+  document.getElementById('zoneDetail').innerHTML = zoneDetail();
+  document.getElementById('log').innerHTML = ds.log.slice().reverse().map(l=>`<div><time>${l.t}</time>${l.m}</div>`).join('');
+  document.getElementById('polCount').textContent = fmt(BASE_POL);
+  document.getElementById('polBody').innerHTML = POLICIES.map(p=>{ const z=zoneById(p[1]), pr=PRICE[z.level], tr=isTriggered(z);
+    return `<tr><td>${p[0]}</td><td>${z.en}</td><td>Aman rice</td><td>৳${DASH_PREMIUM}/month</td><td>up to ৳${fmt(pr.c)}</td><td>${p[2]}</td><td>${tr?'<span class="tag tag-red">Relief sent</span>':'<span class="tag tag-green">Active</span>'}</td></tr>`;}).join('');
+  document.getElementById('payBody').innerHTML = ds.payouts.length ? ds.payouts.map(p=>`<tr class="new"><td>${p.t}</td><td>${p.name}</td><td>${p.zone}</td><td>Flood &gt; threshold</td><td>${p.action}</td><td>${p.amt}</td><td><span class="tag tag-amber">Simulated</span></td></tr>`).join('')
+    : `<tr><td colspan="7" style="color:var(--muted);padding:22px">No payouts yet. Press <b>Simulate flood</b> to fire the trigger engine with sample data.</td></tr>`;
+  document.querySelectorAll('#srcSeg button').forEach(b=>b.classList.toggle('on', b.dataset.src===ds.src));
+}
+
+function showDsec(name){
+  document.querySelectorAll('.dsec').forEach(s=>s.classList.toggle('on', s.dataset.s===name));
+  document.querySelectorAll('.dash-side button').forEach(b=>b.classList.toggle('on', b.dataset.d===name));
+  document.getElementById('dTitle').textContent = {overview:'Overview',map:'Risk map',policies:'Policies',payouts:'Payouts & loan pauses'}[name];
+}
+document.querySelectorAll('.dash-side button').forEach(b=>b.onclick=()=>showDsec(b.dataset.d));
+document.querySelectorAll('#srcSeg button').forEach(b=>b.onclick=()=>{ds.src=b.dataset.src;renderDash();});
+
+document.getElementById('simFlood').onclick=()=>{
+  if(ds.flooded){ toast('Flood already simulated. Press Reset to run it again.'); return; }
+  ds.flooded=true;
+  const t=nowStr(), trig=ZONES.filter(isTriggered);
+  ds.log.push({t, m:'Rainfall 236 mm / 3 days and Sentinel-1 flood extent above threshold (sample readings)'});
+  trig.forEach(z=>ds.log.push({t, m:`TRIGGER FIRED · ${z.en} · ${z.farmers} farmers`}));
+  ds.log.push({t, m:'Bangla SMS sent to affected farmers and field officers'});
+  POLICIES.filter(p=>zoneById(p[1]).level==='high').forEach(p=>{
+    ds.payouts.push({t, name:p[0], zone:zoneById(p[1]).en, action:p[2]==='MFI loan bundle'?'Instalments paused 6 wks':'Wallet payout + loan pause', amt:'৳1,500'});
+  });
+  renderDash();
+  toast(`<b>Trigger fired in ${trig.length} upazilas.</b><br><span class="bn">"আশার বৃষ্টি: বন্যার কারণে আপনার ওয়ালেটে ১,৫০০ টাকা পাঠানো হয়েছে।"</span><br><span style="opacity:.8;font-size:12.5px">Simulated payouts and SMS · sample data</span>`);
+};
+document.getElementById('simReset').onclick=()=>{ ds.flooded=false; ds.payouts=[]; ds.log=ds.log.slice(0,3); renderDash(); toast('Demo reset.'); };
+
+/* init */
+renderApp(); renderDash(); route();
+</script>
+</body>
+</html>
